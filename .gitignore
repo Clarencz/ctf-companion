@@ -1,0 +1,8 @@
+.venv
+ctf_companion.egg-info
+__pycache__/
+*.pyc
+.DS_Store
+.idea/
+.vscode/
+env/
