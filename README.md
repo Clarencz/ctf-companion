@@ -40,12 +40,9 @@ ctf
 ### Manual Installation
 
 ```bash
-# 1. Create structure
-mkdir -p ctf_companion/{core,ai,ui,utils}
-touch ctf_companion/__init__.py
-touch ctf_companion/{core,ai,ui,utils}/__init__.py
-
-# 2. Save all artifacts to their locations (see structure below)
+# 1. Create structure-cloning the project
+git clone..
+# 2. Save 
 
 # 3. Create venv and install
 python3 -m venv venv
