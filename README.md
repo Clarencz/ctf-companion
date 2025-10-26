@@ -6,8 +6,8 @@ Walk into any CTF and let AI collaborate with you to dominate challenges. Featur
 
 ##  What Makes This Legendary
 
-- **🤖 Multi-AI Support**: Claude, GPT-4, Gemini working together
-- **⚡ Autonomous Execution**: AI finds tools, requests permission, executes, and analyzes results
+- **Multi-AI Support**: Claude, GPT-4, Gemini working together
+- **Autonomous Execution**: AI finds tools, requests permission, executes, and analyzes results
 - **Smart Tool Discovery**: Scans 100+ Kali tools automatically
 - **Warp-Style TUI**: Beautiful terminal interface with real-time updates
 - **Intelligent Chaining**: AI chains multiple tools based on results
@@ -380,7 +380,7 @@ Select model: 2
 ### Consensus Mode
 
 ```
-[claude] /all
+all
 
 Question for all models: What's the best way to fuzz this endpoint?
 
