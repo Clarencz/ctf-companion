@@ -14,6 +14,7 @@ from ..ai.base import BaseAIAgent
 from ..ai.claude import ClaudeAgent
 from ..ai.openai import OpenAIAgent
 from ..ai.gemini import GeminiAgent
+from ..ai.llm import LocalLLMAgent
 from ..utils.file_handler import FileHandler
 from .widgets import (
     PermissionDialog, ChallengeTracker, ToolStats,
@@ -76,6 +77,8 @@ class CTFCompanionApp(App):
             return OpenAIAgent(model_config)
         elif model_name == "gemini":
             return GeminiAgent(model_config)
+        elif model_name == "ollama":
+            return LocalLLMAgent(model_config)
         
         return None
     
