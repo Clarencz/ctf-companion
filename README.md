@@ -1,4 +1,4 @@
-# CTF Companion v3.0 - MCP Edition
+# CTF Companion
 
 **The ultimate AI-powered CTF assistant with autonomous tool execution**
 
@@ -16,27 +16,6 @@ Walk into any CTF and let AI collaborate with you to dominate challenges. Featur
 - **Permission System**: You approve every command before execution
 
 ## Quick Start
-
-### Automated Installation
-
-```bash
-# 1. Clone or download the project
-cd ~/ctf-companion
-
-# 2. Make install script executable
-chmod +x install.sh
-
-# 3. Run installer
-./install.sh
-
-# 4. Run setup
-source venv/bin/activate
-ctf setup
-
-# 5. Launch!
-ctf
-```
-
 ### Manual Installation
 
 ```bash
