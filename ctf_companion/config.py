@@ -88,7 +88,7 @@ Configure AI models for autonomous tool execution!
     config = Config()
     
     # Claude setup
-    if input("\n[1/3] Setup Claude (Anthropic)? [y/N]: ").lower() == 'y':
+    if input("\n[1/4] Setup Claude (Anthropic)? [y/N]: ").lower() == 'y':
         console.print("\n[dim]Get your API key from: https://console.anthropic.com/[/dim]")
         api_key = input("Claude API key: ").strip()
         if api_key:
@@ -99,7 +99,7 @@ Configure AI models for autonomous tool execution!
             console.print("[green]✓ Claude configured![/green]")
     
     # OpenAI setup
-    if input("\n[2/3] Setup GPT (OpenAI)? [y/N]: ").lower() == 'y':
+    if input("\n[2/4] Setup GPT (OpenAI)? [y/N]: ").lower() == 'y':
         console.print("\n[dim]Get your API key from: https://platform.openai.com/api-keys[/dim]")
         api_key = input("OpenAI API key: ").strip()
         if api_key:
@@ -111,7 +111,7 @@ Configure AI models for autonomous tool execution!
             console.print("[green]✓ OpenAI configured![/green]")
     
     # Gemini setup
-    if input("\n[3/3] Setup Gemini (Google)? [y/N]: ").lower() == 'y':
+    if input("\n[3/4] Setup Gemini (Google)? [y/N]: ").lower() == 'y':
         console.print("\n[dim]Get your API key from: https://makersuite.google.com/app/apikey[/dim]")
         api_key = input("Gemini API key: ").strip()
         if api_key:
@@ -121,7 +121,63 @@ Configure AI models for autonomous tool execution!
                 "model": model
             })
             console.print("[green]✓ Gemini configured![/green]")
-    
+
+    #Local LLM (ollama) setup
+    if input("\n[4/4] Setup Local LLM (ollama)? [y/N]: ").lower() == 'y':
+        console.print("\n[dim]Using Ollama for local, private AI models[/dim]")
+
+    #Check if ollama is installed
+    import shutil
+    if not shutil.which("ollama"):
+        console.print("[red]'⚠️ Ollama is not installed.[/red]")
+        console.print("Install: curl -fsSL https://ollama.com/install.sh | sh")
+        if input("continue setup anyway? [y/N]: ").lower() != 'y':
+            console.print("[yellow]Skipped Ollama Setup[/yellow]")
+        else:
+            model = input("Model name [llama3.2]: ").sstrip() or "llama3.2"
+            config.set_model_config("ollama",{ 
+                "model":model,
+                "base_url":"http://localhost:11434"
+            })
+            console.print(f"[green]✓ Ollama configured! Pull model with: ollama pull {model} [/green]")
+    else:
+        console.print("[green]✓ Ollama found![/green]")
+
+        #check available models
+        try:
+            from ..ai.llm import OllamaManager
+            manager = OllamaManager()
+
+            if manager.is_running():
+                models = manager.list_models()
+                if models:
+                    console.print(f"\n[cyan]Installed models: [/cyan]")
+                    for i,m in enumerate(models,1):
+                        console.print(f" {i}. {m['name']}")
+
+                    model = input("\nModel to use [llama3.2]: ").strip() or "llama3.2"
+                else:
+                    console.print("\n[yellow]No models installed yet[/yellow]")
+                    console.print("\nRecommended CTF models")
+                    console.print(" - llama3.2 (fast, 4GB)")
+                    console.print(" - codellama (code analysis, 3.8GB)")
+                    console.print(" - mistral (reasoning, 8GB)")
+
+                    model = input("\nModel to use [llama3.2]: ").strip() or "llama3.2"
+                    console.print(f"\n[yellow]Pull it with: ollama pull {model}[/yellow]")
+            else:
+                console.print("\n[yellow]⚠️ Ollama not running. Start with: ollama serve[/yellow]")
+                model = input("Model name [llama3.2]: ").strip() or "llama3.2"
+        except:
+            model = input("Model name [llama3.2]: ").strip() or "llama3.2"
+
+        config.set_model_config("ollama", {
+            "model": model,
+            "base_url":"http://localhost:11434"
+        })
+        console.print("[green]✓ Ollama configured![/green]")
+        
+
     if not config.has_models():
         console.print("\n[yellow]⚠️  No models configured! You'll need at least one to use CTF Companion.[/yellow]")
     else:
