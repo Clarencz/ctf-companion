@@ -4,17 +4,6 @@
 
 Walk into any CTF and let AI collaborate with you to dominate challenges. Features Model Context Protocol (MCP) for true AI-human collaboration.
 
-##  What Makes This Legendary
-
-- **Multi-AI Support**: Claude, GPT-4, Gemini working together
-- **Autonomous Execution**: AI finds tools, requests permission, executes, and analyzes results
-- **Smart Tool Discovery**: Scans 100+ Kali tools automatically
-- **Warp-Style TUI**: Beautiful terminal interface with real-time updates
-- **Intelligent Chaining**: AI chains multiple tools based on results
-- **Challenge Tracking**: Track flags, tools used, and commands executed
-- **Hot-Swap Models**: Switch between AI models mid-challenge
-- **Permission System**: You approve every command before execution
-
 ## Quick Start
 ### Manual Installation
 
@@ -127,6 +116,10 @@ Config file location: `~/.ctf-companion/config.json`
     "gemini": {
       "api_key": "AI...",
       "model": "gemini-2.0-flash-exp"
+    },
+    "ollama": {
+      "model": "llama3.2",
+      "base_url": "http://localhost:11434"
     }
   },
   "theme": "default",
