@@ -236,7 +236,7 @@ Ready when you are! 🔥
         # Store pending action
         self.pending_action = command
         
-        self.notify("Press 'y' to approve or 'n' to deny", severity="information")
+        self.notify("Press 'y' to approve,'n' to deny,'e' to edit", severity="information")
     
     async def action_approve_action(self) -> None:
         """Approve pending action (y key)"""
