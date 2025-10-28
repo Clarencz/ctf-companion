@@ -77,7 +77,7 @@ Available: [green]{self.available_tools}[/green] / {self.total_tools}
 """
 
 
-class AIResponseLog(TextArea):
+class AIResponseLog(RichLog):
     """AI response display with MCP indicators - Supports text selection"""
     
     def __init__(self, *args, **kwargs):
