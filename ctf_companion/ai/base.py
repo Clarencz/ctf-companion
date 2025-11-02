@@ -89,12 +89,13 @@ class BaseAIAgent(ABC):
         return actions
     
     async def run_actions(self, response: str):
-        """Execute and analyze real command outputs instead of hallucinated ones."""
+        """Execute and analyze real command outputs and feed them back into context."""
         actions = self.extract_actions(response)
         results = []
 
         for action in actions:
             if action.type == "execute":
+                # Actually run the command
                 proc = await asyncio.create_subprocess_shell(
                     action.command,
                     stdout=asyncio.subprocess.PIPE,
@@ -103,15 +104,27 @@ class BaseAIAgent(ABC):
                 stdout, stderr = await proc.communicate()
                 success = proc.returncode == 0
 
+                out = stdout.decode(errors="replace").strip()
+                err = stderr.decode(errors="replace").strip()
+
+                # Feed the *real command output* back into conversation history
+                self.add_to_history("user", f"$ {action.command}")
+                self.add_to_history("assistant", f"[stdout]\n{out}\n\n[stderr]\n{err}")
+
+                # Then analyze based on the true result
                 analysis = await self.analyze_command_result(
                     action.command,
-                    stdout.decode(),
-                    stderr.decode(),
+                    out,
+                    err,
                     success
                 )
+
+                # And store the model’s analysis too
+                self.add_to_history("assistant", analysis)
                 results.append((action.command, analysis))
 
         return results
+
 
     def truncate_output(self, output: str, max_chars: int = 4096) -> str:
         """Truncate long output for AI context"""
