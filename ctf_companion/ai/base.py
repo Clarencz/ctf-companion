@@ -3,6 +3,7 @@ Base AI Agent class
 All AI models inherit from this
 """
 
+import asyncio
 import re
 from abc import ABC, abstractmethod
 from typing import List, Dict, Optional
@@ -87,7 +88,32 @@ class BaseAIAgent(ABC):
         
         return actions
     
-    def truncate_output(self, output: str, max_chars: int = 2000) -> str:
+    async def run_actions(self, response: str):
+        """Execute and analyze real command outputs instead of hallucinated ones."""
+        actions = self.extract_actions(response)
+        results = []
+
+        for action in actions:
+            if action.type == "execute":
+                proc = await asyncio.create_subprocess_shell(
+                    action.command,
+                    stdout=asyncio.subprocess.PIPE,
+                    stderr=asyncio.subprocess.PIPE
+                )
+                stdout, stderr = await proc.communicate()
+                success = proc.returncode == 0
+
+                analysis = await self.analyze_command_result(
+                    action.command,
+                    stdout.decode(),
+                    stderr.decode(),
+                    success
+                )
+                results.append((action.command, analysis))
+
+        return results
+
+    def truncate_output(self, output: str, max_chars: int = 4096) -> str:
         """Truncate long output for AI context"""
         if len(output) <= max_chars:
             return output
