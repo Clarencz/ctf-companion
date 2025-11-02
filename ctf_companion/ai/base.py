@@ -3,8 +3,8 @@ Base AI Agent class
 All AI models inherit from this
 """
 
-import asyncio
 import re
+import asyncio
 from abc import ABC, abstractmethod
 from typing import List, Dict, Optional
 from .prompts import PromptTemplates
